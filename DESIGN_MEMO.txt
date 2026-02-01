@@ -1,0 +1,14 @@
+DESIGN MEMO
+
+
+Why is a stack the right choice for undo/redo?
+
+A stack is the structure of choice when it comes to undo and redo since it is the logical structure, meaning it is LIFO which fits perfectly with these operations.Since we have seen in Resource #3, stacks are all about the first to last, so they are ideal in back tracking or reversing.When you are editing a text you are hoping that clicking on the undo button will cause a reversal of the most recent action followed by the next and so forth that is how a stack would provide you.Two stacks (blood forward publishing undo history and a blood forward redo history) allow tracking what the user has been doing and undoing effectively.Re-doing causes you to pop it back off the undo stack and into the redo stack and it will be ready in case you decide to redo it later.In this design, undo and redo are run in constant time, which makes the system fast with an extensive edit history.
+
+Why is a queue better suited for the help desk?
+
+The reason a queue is selected as the preferred solution to a help desk ticketing system is the fact that the queue adheres to the First In, First Out (FIFO) principle. Resource #3 indicates that when justice or timing is an issue, then you actually have to respond to requests when they come. In customer service, the process of zooming through the pop-up tickets makes the customers happy and is fair enough since a person who automatically gets a pop-up ticket first should receive assistance. Similar to Resource #2, a queue is identical to a line at the store whereby the first in line gets picked first. In that case newer tickets do not push aside the older ones, customers who had to stand in queues long enough would go insane. Queues are extremely fast as well - it is O (1) time to add a ticket to the end or to remove one off the front therefore you can efficiently work with loads of tickets. Support reps are even able to look at the next order and not to disrupt the order.
+
+How do your implementations differ from Python's built-in lists?
+
+We have much better Python built-in lists with our nach Stack and Queue implementations that are built on a set of linked nodes. To begin with, they are clearly named; Stack with push and pop screams LIFO Queue with enqueue and dequeue screams FIFO. Such list methods as append and pop simply do not tell you what order you are operating in. Second, in both ends, the version with linked nodes executes in O(1) that is demonstrated in Resources #1 and #2. Lists on the other hand are O(n) when pop(0) or insert(0, value) invalid as the whole shifted around has to move. Third, our code fails to show you the life behind the curtain of its operations - there is no accessing of random indexes or middle level adjustments that may violate a FIFO or LIFO contract. That guard makes sure not to have bugs in the door and not to make our stacks and queues anything but what they are.
